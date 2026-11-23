@@ -1,0 +1,2 @@
+/Users/imac/Downloads/market_app-main/android/app/.cxx/RelWithDebInfo/615u4n18/x86_64/CMakeFiles/edit_cache.dir
+/Users/imac/Downloads/market_app-main/android/app/.cxx/RelWithDebInfo/615u4n18/x86_64/CMakeFiles/rebuild_cache.dir
