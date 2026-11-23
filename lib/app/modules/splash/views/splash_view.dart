@@ -9,6 +9,7 @@ import 'package:get_storage/get_storage.dart';
 import '../../../../main.dart';
 import '../../../data/models/officer_model.dart';
 import '../../../data/providers/common_provider.dart';
+import '../../../data/services/app_config_service.dart';
 import '../../../routes/app_pages.dart';
 import '../../../theme/app_colors.dart';
 import '../../login/views/officers_section.dart';
@@ -27,11 +28,12 @@ class _SplashViewState extends State<SplashView>
   static const Duration _officerSlideDuration = Duration(seconds: 5);
 
   final _storage = GetStorage();
+  final _appConfig = AppConfigService.to;
 
   late final AnimationController _animController;
   late final Animation<double> _fadeAnimation;
 
-  List<Officer> _officers = [];
+  List<Officer> _allOfficers = [];
   bool _isLoading = false;
   bool _isFreshLoaded = false;
   String? _errorMessage;
@@ -40,6 +42,14 @@ class _SplashViewState extends State<SplashView>
   Timer? _introTimer;
   Timer? _errorFallbackTimer;
   Completer<void>? _freshFetchCompleter;
+
+  List<Officer> get _visibleOfficers {
+    final limit = _appConfig.splashCount;
+    if (limit == null) return _allOfficers;
+    if (limit <= 0) return const [];
+    if (_allOfficers.length <= limit) return _allOfficers;
+    return _allOfficers.take(limit).toList();
+  }
 
   @override
   void initState() {
@@ -62,9 +72,9 @@ class _SplashViewState extends State<SplashView>
     _animController.forward();
 
     _loadCachedOfficers();
-    _loadOfficersFromApi();
+    _loadSplashData();
 
-    // Phase 1: Show full-screen office building + logo cleanly for 5 seconds,
+    // Phase 1: Show full-screen building + dynamic logo & name cleanly for 5 seconds,
     // then transition to Phase 2 (centered officer cards, 5 seconds each).
     _introTimer = Timer(_introDuration, _onIntroFinished);
   }
@@ -72,8 +82,6 @@ class _SplashViewState extends State<SplashView>
   Future<void> _onIntroFinished() async {
     if (!mounted || _hasNavigated) return;
 
-    // Give an in-flight API fetch up to 1.5s to return the exact latest DB count
-    // before falling back to cached officers.
     if (!_isFreshLoaded && _freshFetchCompleter != null) {
       await _freshFetchCompleter!.future.timeout(
         const Duration(milliseconds: 1500),
@@ -82,7 +90,8 @@ class _SplashViewState extends State<SplashView>
       if (!mounted || _hasNavigated) return;
     }
 
-    if (!_isLoading && _officers.isEmpty && _errorMessage == null) {
+    final officersToShow = _visibleOfficers;
+    if (!_isLoading && officersToShow.isEmpty && _errorMessage == null) {
       _navigateNext();
       return;
     }
@@ -91,7 +100,7 @@ class _SplashViewState extends State<SplashView>
       _showOfficerCards = true;
     });
 
-    if (_officers.isEmpty && _errorMessage != null) {
+    if (officersToShow.isEmpty && _errorMessage != null) {
       _scheduleErrorFallback();
     }
   }
@@ -99,7 +108,7 @@ class _SplashViewState extends State<SplashView>
   void _scheduleErrorFallback() {
     _errorFallbackTimer?.cancel();
     _errorFallbackTimer = Timer(const Duration(seconds: 5), () {
-      if (_officers.isEmpty) {
+      if (_visibleOfficers.isEmpty) {
         _navigateNext();
       }
     });
@@ -114,7 +123,7 @@ class _SplashViewState extends State<SplashView>
             .map((item) => Officer.fromJson(Map<String, dynamic>.from(item)))
             .toList();
         if (parsed.isNotEmpty) {
-          _officers = parsed;
+          _allOfficers = parsed;
         }
       }
     } catch (e) {
@@ -122,10 +131,10 @@ class _SplashViewState extends State<SplashView>
     }
   }
 
-  Future<void> _loadOfficersFromApi() async {
+  Future<void> _loadSplashData() async {
     _errorFallbackTimer?.cancel();
     _freshFetchCompleter = Completer<void>();
-    if (_officers.isEmpty) {
+    if (_allOfficers.isEmpty) {
       setState(() {
         _isLoading = true;
         _errorMessage = null;
@@ -135,7 +144,11 @@ class _SplashViewState extends State<SplashView>
     }
 
     try {
-      final fetched = await fetchOfficers();
+      final results = await Future.wait<dynamic>([
+        _appConfig.refreshSettings(),
+        fetchOfficers(),
+      ]);
+      final fetched = results[1] as List<Officer>;
       await _storage.write(
         _officersCacheKey,
         fetched.map((o) => o.toJson()).toList(),
@@ -146,27 +159,27 @@ class _SplashViewState extends State<SplashView>
       }
       if (!mounted) return;
       setState(() {
-        _officers = fetched;
+        _allOfficers = fetched;
         _isLoading = false;
         _errorMessage = null;
       });
 
-      if (_showOfficerCards && fetched.isEmpty) {
+      if (_showOfficerCards && _visibleOfficers.isEmpty) {
         _navigateNext();
       }
     } catch (e) {
-      log('Splash officers fetch failed: $e');
+      log('Splash data fetch failed: $e');
       if (!(_freshFetchCompleter?.isCompleted ?? true)) {
         _freshFetchCompleter?.complete();
       }
       if (!mounted) return;
       setState(() {
         _isLoading = false;
-        if (_officers.isEmpty) {
+        if (_allOfficers.isEmpty) {
           _errorMessage = 'কর্মকর্তাদের তথ্য লোড করা যায়নি';
         }
       });
-      if (_showOfficerCards && _officers.isEmpty) {
+      if (_showOfficerCards && _visibleOfficers.isEmpty) {
         _scheduleErrorFallback();
       }
     }
@@ -204,7 +217,6 @@ class _SplashViewState extends State<SplashView>
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Crisp full-screen 9:16 portrait photo of the entire Munshiganj Zila Parishad office building
           FadeTransition(
             opacity: _fadeAnimation,
             child: Image.asset(
@@ -215,8 +227,6 @@ class _SplashViewState extends State<SplashView>
               alignment: Alignment.center,
             ),
           ),
-
-          // Very light top sky scrim for title legibility; building & courtyard stay completely vibrant
           IgnorePointer(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -234,8 +244,6 @@ class _SplashViewState extends State<SplashView>
               ),
             ),
           ),
-
-          // Foreground content: Logo in the open sky above the building + centered Officer Card after 5s
           SafeArea(
             child: Column(
               children: [
@@ -249,76 +257,75 @@ class _SplashViewState extends State<SplashView>
                   ),
                   child: FadeTransition(
                     opacity: _fadeAnimation,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 550),
-                          curve: Curves.easeOutCubic,
-                          padding: const EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white,
-                            border: Border.all(
-                              color: AppColors.gold.shade400,
-                              width: 2.5,
+                    child: Obx(
+                      () => Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 550),
+                            curve: Curves.easeOutCubic,
+                            padding: const EdgeInsets.all(5),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.white,
+                              border: Border.all(
+                                color: AppColors.gold.shade400,
+                                width: 2.5,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.22),
+                                  blurRadius: 18,
+                                  offset: const Offset(0, 6),
+                                ),
+                              ],
                             ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.22),
-                                blurRadius: 18,
-                                offset: const Offset(0, 6),
+                            child: ClipOval(
+                              child: DynamicAppLogo(
+                                size: _showOfficerCards ? 86 : 112,
                               ),
-                            ],
-                          ),
-                          child: ClipOval(
-                            child: Image.asset(
-                              'assets/logo.png',
-                              width: _showOfficerCards ? 86 : 112,
-                              height: _showOfficerCards ? 86 : 112,
-                              fit: BoxFit.cover,
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          'জেলা পরিষদ, মুন্সিগঞ্জ',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: 'HindSiliguri',
-                            fontSize: _showOfficerCards ? 22 : 26,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                            height: 1.2,
-                            shadows: const [
-                              Shadow(
-                                color: Colors.black54,
-                                blurRadius: 10,
-                                offset: Offset(0, 2),
-                              ),
-                            ],
+                          const SizedBox(height: 10),
+                          Text(
+                            _appConfig.appName,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontFamily: 'HindSiliguri',
+                              fontSize: _showOfficerCards ? 22 : 26,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                              height: 1.2,
+                              shadows: const [
+                                Shadow(
+                                  color: Colors.black54,
+                                  blurRadius: 10,
+                                  offset: Offset(0, 2),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 3),
-                        const Text(
-                          'গণতন্ত্র • উন্নয়ন • সমৃদ্ধি',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: 'HindSiliguri',
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFFF3F8F6),
-                            letterSpacing: 0.5,
-                            shadows: [
-                              Shadow(
-                                color: Colors.black54,
-                                blurRadius: 6,
-                                offset: Offset(0, 1),
-                              ),
-                            ],
+                          const SizedBox(height: 3),
+                          Text(
+                            _appConfig.appSlogan,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontFamily: 'HindSiliguri',
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xFFF3F8F6),
+                              letterSpacing: 0.5,
+                              shadows: [
+                                Shadow(
+                                  color: Colors.black54,
+                                  blurRadius: 6,
+                                  offset: Offset(0, 1),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -341,14 +348,16 @@ class _SplashViewState extends State<SplashView>
                         );
                       },
                       child: _showOfficerCards
-                          ? OfficerSliderCard(
-                              key: const ValueKey('officers_phase'),
-                              officers: _officers,
-                              isLoading: _isLoading,
-                              errorMessage: _errorMessage,
-                              onRetry: _loadOfficersFromApi,
-                              slideInterval: _officerSlideDuration,
-                              onCycleCompleted: _navigateNext,
+                          ? Obx(
+                              () => OfficerSliderCard(
+                                key: const ValueKey('officers_phase'),
+                                officers: _visibleOfficers,
+                                isLoading: _isLoading,
+                                errorMessage: _errorMessage,
+                                onRetry: _loadSplashData,
+                                slideInterval: _officerSlideDuration,
+                                onCycleCompleted: _navigateNext,
+                              ),
                             )
                           : const SizedBox.shrink(
                               key: ValueKey('intro_phase'),

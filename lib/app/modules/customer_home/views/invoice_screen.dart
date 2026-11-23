@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:market_app/app/data/services/app_config_service.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:printing/printing.dart';
 import '../../../data/models/invoice_model.dart';
@@ -9,7 +10,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:pdf/pdf.dart';
 import 'dart:typed_data';
-import 'package:flutter/services.dart' show rootBundle;
 class InvoiceScreen extends StatefulWidget {
   const InvoiceScreen({super.key, required this.id});
   final String id;
@@ -53,13 +53,9 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
       getUserShopList();
     });
   }
-  Future<Uint8List> loadImageFromAssets(String path) async {
-    final ByteData data = await rootBundle.load(path);
-    return data.buffer.asUint8List();
-  }
   // Method to generate the invoice PDF
-  void generateInvoice()async {
-    final Uint8List imageBytes = await loadImageFromAssets('assets/logo.png');
+  void generateInvoice() async {
+    final Uint8List imageBytes = await AppConfigService.to.loadLogoBytes();
 
     pdf.addPage(
       pw.Page(

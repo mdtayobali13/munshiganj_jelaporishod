@@ -42,7 +42,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.bd.munshiganj"
+        applicationId "com.bd.mccmarket"
         minSdk 24
         targetSdk 35
         versionCode flutterVersionCode.toInteger()
@@ -55,7 +55,7 @@ android {
             keyPassword keystoreProperties['keyPassword']
             storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
             storePassword keystoreProperties['storePassword']
-            enableV1Signing true
+            enableV1Signing false
             enableV2Signing true
             enableV3Signing true
         }
@@ -87,3 +87,20 @@ flutter {
 }
 
 dependencies {}
+
+tasks.configureEach { task ->
+    if (task.name == 'assembleRelease') {
+        task.doLast {
+            def flutterApkDir = file("${rootProject.buildDir}/app/outputs/flutter-apk")
+            def gradleReleaseApk = file("${project.buildDir}/outputs/apk/release/app-release.apk")
+            def sourceApk = gradleReleaseApk.exists() ? gradleReleaseApk : new File(flutterApkDir, "app-release.apk")
+            if (sourceApk.exists()) {
+                copy {
+                    from sourceApk
+                    into flutterApkDir
+                    rename { "mccmarket.apk" }
+                }
+            }
+        }
+    }
+}

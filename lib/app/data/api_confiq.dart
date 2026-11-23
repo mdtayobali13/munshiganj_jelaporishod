@@ -1,8 +1,8 @@
 class ApiConfig {
   ApiConfig._();
 
-  static const String baseUrl = "https://munshiganjzpm.flitbd.com/api/";
-  static const String imageBaseUrl = "https://munshiganjzpm.flitbd.com";
+  static const String baseUrl = "https://mccmarket.flitbd.com/api/";
+  static const String imageBaseUrl = "https://mccmarket.flitbd.com";
   static const String userLogin = '${baseUrl}user/login';
   static const String userProfile = '${baseUrl}user/my_profile';
   static const String userShop = '${baseUrl}user/myshop';
@@ -57,8 +57,7 @@ class ApiConfig {
   static const String commonContact = '${baseUrl}common/contact';
   static const String feedbackStore = '${baseUrl}common/feedback-store';
   static const String commonMarquee = '${baseUrl}common/front-marquee';
-  // Live Officers API endpoint (switch to '${baseUrl}common/officers' once deployed on munshiganjzpm.flitbd.com)
-  static const String commonOfficers = 'https://mccmarket.flitbd.com/api/common/officers';
+  static const String commonOfficers = '${baseUrl}common/officers';
 
   static const String logout = '${baseUrl}api-logout';
 }

@@ -24,7 +24,7 @@
         </intent>
     </queries>
     <application
-        android:label="Munshiganj Zila Parishad"
+        android:label="Mymensingh City Corporation"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"

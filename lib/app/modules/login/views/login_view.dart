@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:market_app/app/data/services/app_config_service.dart';
 import 'package:market_app/main.dart';
 import '../controllers/login_controller.dart';
 
@@ -39,11 +40,18 @@ class _LoginViewState extends State<LoginView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 20),
                   const Center(
+                    child: ClipOval(
+                      child: DynamicAppLogo(size: 76),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Center(
                     child: Text(
-                      'Welcome To Munshiganj Zila Parishad',
-                      style: TextStyle(fontSize: 22, fontFamily: 'HindSiliguri', fontWeight: FontWeight.bold),
+                      'Welcome To ${AppConfigService.to.appName}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 22, fontFamily: 'HindSiliguri', fontWeight: FontWeight.bold),
                     ),
                   ),
 
