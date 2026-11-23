@@ -1,10 +1,9 @@
-import 'dart:convert';
+
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 import 'package:market_app/app/data/api_confiq.dart';
 import 'package:market_app/app/data/models/district_model.dart';
 import 'package:market_app/app/data/models/division_model.dart';
@@ -68,10 +67,6 @@ class UserController extends GetxController with CommonProvider {
     await getDivisionList();
   }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
 
   @override
   void onClose() {

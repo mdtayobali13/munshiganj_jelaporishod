@@ -9,7 +9,7 @@ import '../../../global_widget/custom_textFeild.dart';
 import '../controllers/home_setting_controller.dart';
 
 class HomeSettingView extends GetView<HomeSettingController> {
-  const HomeSettingView({Key? key}) : super(key: key);
+  const HomeSettingView({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,7 +29,7 @@ class HomeSettingView extends GetView<HomeSettingController> {
             : SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: DataTable(
-                  headingRowColor: MaterialStateProperty.all(Colors.green[100]),
+                  headingRowColor: WidgetStateProperty.all(Colors.green[100]),
                   columnSpacing: 40,
                   decoration: const BoxDecoration(
                     border: Border(
@@ -199,25 +199,23 @@ class HomeSettingView extends GetView<HomeSettingController> {
                         height: 20,
                       ),
                       const Text("Status"),
-                      Obx(() => Column(
-                            children: [
-                              RadioListTile<String>(
-                                title: const Text("Yes"),
-                                value: "Yes",
-                                groupValue: controller.selectRadio.value,
-                                onChanged: (String? value) {
-                                  controller.selectRadio(value);
-                                },
-                              ),
-                              RadioListTile<String>(
-                                title: const Text("No"),
-                                value: "No",
-                                groupValue: controller.selectRadio.value,
-                                onChanged: (String? value) {
-                                  controller.selectRadio(value);
-                                },
-                              ),
-                            ],
+                      Obx(() => RadioGroup<String>(
+                            groupValue: controller.selectRadio.value,
+                            onChanged: (String? value) {
+                              controller.selectRadio(value);
+                            },
+                            child: const Column(
+                              children: [
+                                RadioListTile<String>(
+                                  title: Text("Yes"),
+                                  value: "Yes",
+                                ),
+                                RadioListTile<String>(
+                                  title: Text("No"),
+                                  value: "No",
+                                ),
+                              ],
+                            ),
                           )),
                       Align(
                         alignment: Alignment.centerRight,
@@ -322,25 +320,23 @@ class HomeSettingView extends GetView<HomeSettingController> {
                         height: 20,
                       ),
                       const Text("Status"),
-                      Obx(() => Column(
-                        children: [
-                          RadioListTile<String>(
-                            title: const Text("Yes"),
-                            value: "Yes",
-                            groupValue: controller.selectRadio.value,
-                            onChanged: (String? value) {
-                              controller.selectRadio(value);
-                            },
-                          ),
-                          RadioListTile<String>(
-                            title: const Text("No"),
-                            value: "No",
-                            groupValue: controller.selectRadio.value,
-                            onChanged: (String? value) {
-                              controller.selectRadio(value);
-                            },
-                          ),
-                        ],
+                      Obx(() => RadioGroup<String>(
+                        groupValue: controller.selectRadio.value,
+                        onChanged: (String? value) {
+                          controller.selectRadio(value);
+                        },
+                        child: const Column(
+                          children: [
+                            RadioListTile<String>(
+                              title: Text("Yes"),
+                              value: "Yes",
+                            ),
+                            RadioListTile<String>(
+                              title: Text("No"),
+                              value: "No",
+                            ),
+                          ],
+                        ),
                       )),
                       const SizedBox(
                         height: 10,

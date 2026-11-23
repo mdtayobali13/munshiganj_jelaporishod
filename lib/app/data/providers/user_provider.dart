@@ -1,13 +1,11 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:market_app/app/data/models/user_profile_model.dart';
 import 'package:market_app/main.dart';
 import '../api_confiq.dart';
 import '../helpers.dart';
-import 'package:http/http.dart' as http;
 
 class UserProvider extends GetConnect {
   // final box = GetStorage();
@@ -17,6 +15,7 @@ class UserProvider extends GetConnect {
     'Accept': 'application/json',
     'Authorization': 'Bearer ${pref.getString('user_token')}',
   };
+  @override
   void onInit() async {
     httpClient.baseUrl = 'YOUR-API-URL';
   }

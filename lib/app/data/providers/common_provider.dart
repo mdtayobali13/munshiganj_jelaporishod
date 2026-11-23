@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:get/get.dart';
 import 'package:market_app/app/data/models/district_model.dart';
 import 'package:market_app/app/data/models/division_model.dart';
 import 'package:market_app/app/data/models/info_model.dart';
@@ -14,7 +13,6 @@ import '../models/officer_model.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-import '../models/shop_model.dart';
 
 mixin CommonProvider {
   final client = http.Client();

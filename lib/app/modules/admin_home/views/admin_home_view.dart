@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-import 'package:market_app/main.dart';
 import '../../../data/helpers.dart';
 import '../../../global_widget/custom_point.dart';
 import '../../../global_widget/admin_drawer.dart';
 import '../controllers/admin_home_controller.dart';
 
 class AdminHomeView extends GetView<AdminHomeController> {
-  const AdminHomeView({Key? key}) : super(key: key);
+  const AdminHomeView({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -208,7 +207,7 @@ class payment_options extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xffD4D5D6).withOpacity(0.7),
+            color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
             spreadRadius: 0,
             blurStyle: BlurStyle.outer,
             blurRadius: 20,

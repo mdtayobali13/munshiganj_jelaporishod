@@ -6,9 +6,9 @@ class AppElevatedButtonThemes {
   static ElevatedButtonThemeData light = ElevatedButtonThemeData(
     style: ButtonStyle(
       backgroundColor:
-          MaterialStateProperty.resolveWith((states) => AppColors.sea),
+          WidgetStateProperty.resolveWith((states) => AppColors.sea),
       foregroundColor:
-          MaterialStateProperty.resolveWith((states) => Colors.white),
+          WidgetStateProperty.resolveWith((states) => Colors.white),
     ),
   );
 }

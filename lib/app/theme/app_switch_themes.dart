@@ -4,19 +4,19 @@ import 'app_colors.dart';
 
 class AppSwitchThemes {
   static SwitchThemeData light = SwitchThemeData(
-    trackColor: MaterialStateProperty.resolveWith((states) {
+    trackColor: WidgetStateProperty.resolveWith((states) {
       return AppColors.sea.shade900;
     }),
-    thumbColor: MaterialStateProperty.resolveWith((states) {
+    thumbColor: WidgetStateProperty.resolveWith((states) {
       return AppColors.sea.shade700;
     }),
   );
 
   static SwitchThemeData dark = SwitchThemeData(
-    trackColor: MaterialStateProperty.resolveWith((states) {
+    trackColor: WidgetStateProperty.resolveWith((states) {
       return AppColors.sea.shade900;
     }),
-    thumbColor: MaterialStateProperty.resolveWith((states) {
+    thumbColor: WidgetStateProperty.resolveWith((states) {
       return AppColors.sea;
     }),
   );

@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'advance_payment_data.dart';
 import 'market_setting_model.dart';
 
 ShopDetails shopDetailsFromJson(dynamic str) => ShopDetails.fromJson(json.decode(str));

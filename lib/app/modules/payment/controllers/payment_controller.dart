@@ -26,10 +26,6 @@ class PaymentController extends GetxController {
     advanceViewController();
   }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
 
   @override
   void onClose() {

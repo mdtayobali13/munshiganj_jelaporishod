@@ -1,5 +1,4 @@
 import 'package:get_storage/get_storage.dart';
-import 'package:market_app/app/data/models/admin_dashboard_model.dart';
 
 class LocalCashing {
   final box = GetStorage();

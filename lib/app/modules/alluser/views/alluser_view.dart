@@ -7,7 +7,7 @@ import '../../../global_widget/dotWidget.dart';
 import '../controllers/alluser_controller.dart';
 
 class AllUserListView extends GetView<AllUserController> {
-  const AllUserListView({Key? key}) : super(key: key);
+  const AllUserListView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +70,7 @@ class AllUserListView extends GetView<AllUserController> {
                                 borderRadius: BorderRadius.circular(10),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                     spreadRadius: 0,
                                     blurStyle: BlurStyle.outer,
                                     blurRadius: 20,
@@ -166,7 +166,7 @@ class AllUserListView extends GetView<AllUserController> {
                                               ),
                                         boxShadow: [
                                           BoxShadow(
-                                            color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                            color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                             spreadRadius: 0,
                                             blurStyle: BlurStyle.outer,
                                             blurRadius: 20,
@@ -194,8 +194,8 @@ class AllUserListView extends GetView<AllUserController> {
                                   curve: Curves.easeInOut,
                                 ),
                                 style: ButtonStyle(
-                                  minimumSize: MaterialStateProperty.all(const Size(40,20)),
-                                  shape: MaterialStateProperty.all(const RoundedRectangleBorder(
+                                  minimumSize: WidgetStateProperty.all(const Size(40,20)),
+                                  shape: WidgetStateProperty.all(const RoundedRectangleBorder(
                                     side: BorderSide(color: Colors.pinkAccent,width: 1.5),
                                     borderRadius: BorderRadius.only(
                                       bottomLeft: Radius.circular(12),

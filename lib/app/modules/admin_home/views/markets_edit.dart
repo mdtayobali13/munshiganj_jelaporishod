@@ -6,7 +6,7 @@ import 'package:market_app/app/modules/admin_home/controllers/admin_home_control
 import '../../../data/helpers.dart';
 
 class MarketsEdit extends StatelessWidget {
-  const MarketsEdit({Key? key, required this.marketModel}) : super(key: key);
+  const MarketsEdit({super.key, required this.marketModel});
  final MarketModel marketModel;
 
   @override
@@ -69,7 +69,7 @@ class MarketsEdit extends StatelessWidget {
                 decoration: InputDecoration(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
                   border: const OutlineInputBorder(borderSide: BorderSide.none),
-                  hintText: "${marketModel.marketName ?? ""}",
+                  hintText: marketModel.marketName ?? "",
                   hintStyle: TextStyle(fontFamily: 'HindSiliguri', color: Colors.grey.shade400, fontSize: 16),
 //hintStyle: const TextStyle(color: Colors.orangeAccent),
                 ),
@@ -91,7 +91,7 @@ class MarketsEdit extends StatelessWidget {
                 decoration: InputDecoration(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
                   border: const OutlineInputBorder(borderSide: BorderSide.none),
-                  hintText: "${marketModel.marketAddress ?? ""}",
+                  hintText: marketModel.marketAddress ?? "",
                   hintStyle: TextStyle(fontFamily: 'HindSiliguri', color: Colors.grey.shade400, fontSize: 16),
                 ),
               ),
@@ -417,7 +417,7 @@ class MarketsEdit extends StatelessWidget {
                         width: Get.width * 0.333,
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          border: Border.all(color: controller.marketType.value == "Tin Shade" ? Colors.red : Colors.black26.withOpacity(0.05)),
+                          border: Border.all(color: controller.marketType.value == "Tin Shade" ? Colors.red : Colors.black26.withValues(alpha: 0.05)),
                           borderRadius: BorderRadius.circular(5),
                         ),
                         child: Row(
@@ -439,7 +439,7 @@ class MarketsEdit extends StatelessWidget {
                         // width: 118.w,
                         width: Get.width * 0.333,
                         decoration: BoxDecoration(
-                          border: Border.all(color: controller.marketType.value == "Building" ? Colors.red : Colors.black26.withOpacity(0.05)),
+                          border: Border.all(color: controller.marketType.value == "Building" ? Colors.red : Colors.black26.withValues(alpha: 0.05)),
                           borderRadius: BorderRadius.circular(5),
                         ),
                         child: Row(
@@ -469,34 +469,28 @@ class MarketsEdit extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     const Text('Is Underground', style: TextStyle(fontFamily: 'muli', fontSize: 18, fontWeight: FontWeight.bold)),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        Row(
-                          children: [
-                            Radio(
-                              value: "Yes",
-                              groupValue: controller.isUnderGround.value,
-                              onChanged: (value) {
-                                controller.isUnderGround.value = value.toString();
-                              },
-                            ),
-                            Text('Yes')
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            Radio(
-                              value: "No",
-                              groupValue: controller.isUnderGround.value,
-                              onChanged: (value) {
-                                controller.isUnderGround.value = value.toString();
-                              },
-                            ),
-                            Text('No')
-                          ],
-                        )
-                      ],
+                    RadioGroup<String>(
+                      groupValue: controller.isUnderGround.value,
+                      onChanged: (value) {
+                        if (value != null) controller.isUnderGround.value = value;
+                      },
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Row(
+                            children: [
+                              Radio<String>(value: "Yes"),
+                              Text('Yes')
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Radio<String>(value: "No"),
+                              Text('No')
+                            ],
+                          )
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -504,34 +498,28 @@ class MarketsEdit extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     const Text('Is Allotment', style: TextStyle(fontFamily: 'muli', fontSize: 18, fontWeight: FontWeight.bold)),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        Row(
-                          children: [
-                            Radio(
-                              value: "Yes",
-                              groupValue: controller.isAllotment.value,
-                              onChanged: (value) {
-                                controller.isAllotment.value = value.toString();
-                              },
-                            ),
-                            Text('Yes')
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            Radio(
-                              value: "No",
-                              groupValue: controller.isAllotment.value,
-                              onChanged: (value) {
-                                controller.isAllotment.value = value.toString();
-                              },
-                            ),
-                            Text('No')
-                          ],
-                        )
-                      ],
+                    RadioGroup<String>(
+                      groupValue: controller.isAllotment.value,
+                      onChanged: (value) {
+                        if (value != null) controller.isAllotment.value = value;
+                      },
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Row(
+                            children: [
+                              Radio<String>(value: "Yes"),
+                              Text('Yes')
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Radio<String>(value: "No"),
+                              Text('No')
+                            ],
+                          )
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -547,34 +535,28 @@ class MarketsEdit extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     const Text('Is Parking', style: TextStyle(fontFamily: 'muli', fontSize: 18, fontWeight: FontWeight.bold)),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        Row(
-                          children: [
-                            Radio(
-                              value: "Yes",
-                              groupValue: controller.isParking.value,
-                              onChanged: (value) {
-                                controller.isParking.value = value.toString();
-                              },
-                            ),
-                            Text('Yes')
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            Radio(
-                              value: "No",
-                              groupValue: controller.isParking.value,
-                              onChanged: (value) {
-                                controller.isParking.value = value.toString();
-                              },
-                            ),
-                            Text('No')
-                          ],
-                        )
-                      ],
+                    RadioGroup<String>(
+                      groupValue: controller.isParking.value,
+                      onChanged: (value) {
+                        if (value != null) controller.isParking.value = value;
+                      },
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Row(
+                            children: [
+                              Radio<String>(value: "Yes"),
+                              Text('Yes')
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Radio<String>(value: "No"),
+                              Text('No')
+                            ],
+                          )
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -582,34 +564,28 @@ class MarketsEdit extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     const Text('Is Active', style: TextStyle(fontFamily: 'muli', fontSize: 18, fontWeight: FontWeight.bold)),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        Row(
-                          children: [
-                            Radio(
-                              value: "Yes",
-                              groupValue: controller.isActive.value,
-                              onChanged: (value) {
-                                controller.isActive.value = value.toString();
-                              },
-                            ),
-                            Text('Yes')
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            Radio(
-                              value: "No",
-                              groupValue: controller.isActive.value,
-                              onChanged: (value) {
-                                controller.isActive.value = value.toString();
-                              },
-                            ),
-                            Text('No')
-                          ],
-                        )
-                      ],
+                    RadioGroup<String>(
+                      groupValue: controller.isActive.value,
+                      onChanged: (value) {
+                        if (value != null) controller.isActive.value = value;
+                      },
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Row(
+                            children: [
+                              Radio<String>(value: "Yes"),
+                              Text('Yes')
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Radio<String>(value: "No"),
+                              Text('No')
+                            ],
+                          )
+                        ],
+                      ),
                     ),
                   ],
                 ),

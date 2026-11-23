@@ -5,7 +5,7 @@ import '../../../data/custom_button.dart';
 import 'monthly_rents.dart';
 
 class ShopDetails extends StatefulWidget {
-  const ShopDetails({Key? key}) : super(key: key);
+  const ShopDetails({super.key});
 
   @override
   State<ShopDetails> createState() => _ShopDetailsState();

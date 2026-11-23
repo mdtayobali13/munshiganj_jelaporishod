@@ -99,10 +99,6 @@ class ShopHandoverController extends GetxController {
     await getAllHandoverList(url.value);
   }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
 
   @override
   void onClose() {
@@ -110,7 +106,7 @@ class ShopHandoverController extends GetxController {
     scrollController.dispose();
   }
 
-  _scrollListener() async {
+  Future<void> _scrollListener() async {
     if (scrollController.offset > 10) {
       //isShowAppBar.value = true;
     } else {
@@ -131,7 +127,7 @@ class ShopHandoverController extends GetxController {
     }
     if (scrollController.offset <= scrollController.position.minScrollExtent && !scrollController.position.outOfRange) {
       var message = "reach the top";
-      print('$message');
+      print(message);
     }
     print(scrollController.keepScrollOffset);
     print(scrollController.offset);
@@ -167,10 +163,10 @@ class ShopHandoverController extends GetxController {
   }
 
 
-  Future<void> getAllHandoverList(url) async {
+  Future<void> getAllHandoverList(String url) async {
     if (totalPage >= count) {
       isRefresh(true);
-      url = url + "?page=$count";
+      url = "$url?page=$count";
       count++;
     } else {
       return;

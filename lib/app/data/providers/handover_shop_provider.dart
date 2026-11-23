@@ -13,6 +13,7 @@ class HandoverShopProvider extends GetConnect {
     'Authorization': 'Bearer ${pref.getString('user_token')}',
   };
 
+  @override
   void onInit() async {
     httpClient.baseUrl = 'YOUR-API-URL';
   }

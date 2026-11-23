@@ -15,7 +15,7 @@ import '../modules/shop_handover/views/warish_transfer_view.dart';
 import '../routes/app_pages.dart';
 
 class AdminDrawer extends StatelessWidget {
-  const AdminDrawer({Key? key}) : super(key: key);
+  const AdminDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -473,7 +473,7 @@ class AdminDrawer extends StatelessWidget {
 }
 
 class _DrawerFooterWidget extends StatelessWidget {
-  const _DrawerFooterWidget({Key? key}) : super(key: key);
+  const _DrawerFooterWidget();
 
   @override
   Widget build(BuildContext context) {

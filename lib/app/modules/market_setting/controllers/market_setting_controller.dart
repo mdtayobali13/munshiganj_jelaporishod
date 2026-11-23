@@ -6,7 +6,6 @@ import '../../../data/models/market_setting_model.dart';
 import '../../../data/models/setting_model.dart';
 
 class MarketSettingController extends GetxController {
-  //TODO: Implement MarketSettingController
   RxBool isLoading = true.obs;
 
   final companyNameController = TextEditingController();
@@ -114,10 +113,6 @@ class MarketSettingController extends GetxController {
 
   }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
 
   @override
   void onClose() {

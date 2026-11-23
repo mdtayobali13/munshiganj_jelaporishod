@@ -8,7 +8,7 @@ import '../controllers/customer_home_controller.dart';
 import 'invoice_screen.dart';
 
 class MonthlyRents extends StatefulWidget {
-  const MonthlyRents({Key? key, this.myShopModel}) : super(key: key);
+  const MonthlyRents({super.key, this.myShopModel});
   final MyShopModel? myShopModel;
 
   @override
@@ -689,7 +689,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                       color: const Color(0xffF5E4C6),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -801,13 +801,15 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                             decoration: BoxDecoration(
                                                 border: Border.all(color: Colors.black),
                                                 borderRadius: BorderRadius.circular(5)),
-                                            child: RadioListTile(
-                                              value: data,
+                                            child: RadioGroup(
+                                              groupValue: controller.years.value,
                                               onChanged: (value) {
                                                 controller.years(data);
                                               },
-                                              title: Text(data.toString()),
-                                              groupValue: controller.years.value,
+                                              child: RadioListTile(
+                                                value: data,
+                                                title: Text(data.toString()),
+                                              ),
                                             ),
                                           ),
                                         );
@@ -1144,7 +1146,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -1219,7 +1221,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                                 // border:Border.all(color: Colors.black38)
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                                     spreadRadius: 0,
                                                     blurStyle: BlurStyle.outer,
                                                     blurRadius: 20,
@@ -1271,7 +1273,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                                 borderRadius: BorderRadius.circular(10),
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                                     spreadRadius: 0,
                                                     blurStyle: BlurStyle.outer,
                                                     blurRadius: 20,
@@ -1322,7 +1324,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                                 borderRadius: BorderRadius.circular(10),
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                                     spreadRadius: 0,
                                                     blurStyle: BlurStyle.outer,
                                                     blurRadius: 20,
@@ -1374,7 +1376,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                                 // border:Border.all(color: Colors.black38)
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                                     spreadRadius: 0,
                                                     blurStyle: BlurStyle.outer,
                                                     blurRadius: 20,
@@ -1444,7 +1446,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                                 borderRadius: BorderRadius.circular(10),
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                                     spreadRadius: 0,
                                                     blurStyle: BlurStyle.outer,
                                                     blurRadius: 20,
@@ -1495,7 +1497,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                                 borderRadius: BorderRadius.circular(10),
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                                     spreadRadius: 0,
                                                     blurStyle: BlurStyle.outer,
                                                     blurRadius: 20,
@@ -1547,7 +1549,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                                 // border:Border.all(color: Colors.black38)
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                                     spreadRadius: 0,
                                                     blurStyle: BlurStyle.outer,
                                                     blurRadius: 20,
@@ -1617,7 +1619,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                                 // border:Border.all(color: Colors.black38)
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                                     spreadRadius: 0,
                                                     blurStyle: BlurStyle.outer,
                                                     blurRadius: 20,
@@ -1679,7 +1681,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                                 borderRadius: BorderRadius.circular(10),
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                                     spreadRadius: 0,
                                                     blurStyle: BlurStyle.outer,
                                                     blurRadius: 20,
@@ -1761,7 +1763,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                                 borderRadius: BorderRadius.circular(10),
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                                     spreadRadius: 0,
                                                     blurStyle: BlurStyle.outer,
                                                     blurRadius: 20,
@@ -1819,7 +1821,7 @@ class _MonthlyRentsState extends State<MonthlyRents> {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,

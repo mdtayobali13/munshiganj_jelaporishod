@@ -12,7 +12,7 @@ class Helpers {
   static bool isUpdateCheck=false;
 
 
-  static showSnackbar({String title = '', String message = '', Color colorText = Colors.white, Color backgroundColor = Colors.black54, int seconds = 3}) {
+  static void showSnackbar({String title = '', String message = '', Color colorText = Colors.white, Color backgroundColor = Colors.black54, int seconds = 3}) {
     Get.snackbar(title, message, colorText: colorText, backgroundColor: backgroundColor, snackPosition: SnackPosition.BOTTOM, duration: Duration(seconds: seconds));
   }
 
@@ -53,7 +53,7 @@ class Helpers {
     return input;
   }
 
-  static showMessage({required String title, required String message, required int duration, Color bgColor = Colors.white}) {
+  static void showMessage({required String title, required String message, required int duration, Color bgColor = Colors.white}) {
     Get.snackbar(title, message, snackPosition: SnackPosition.TOP, backgroundColor: title=="Error"?Colors.red:bgColor, duration: Duration(seconds: duration));
   }
 
@@ -180,7 +180,7 @@ class Helpers {
   }
   static BoxShadow customBoxShadow() {
     return BoxShadow(
-        color: Colors.grey.withOpacity(0.3),
+        color: Colors.grey.withValues(alpha: 0.3),
         spreadRadius: 1.0,
         blurRadius: 6,
         offset: const Offset(0, 0));

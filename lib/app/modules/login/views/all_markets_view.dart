@@ -7,8 +7,8 @@ import '../controllers/login_controller.dart';
 
 class AllMarketsView extends StatefulWidget {
   const AllMarketsView({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<AllMarketsView> createState() => _AllMarketsViewState();

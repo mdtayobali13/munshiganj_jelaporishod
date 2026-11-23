@@ -1,4 +1,4 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:market_app/app/data/helpers.dart';
@@ -6,7 +6,7 @@ import 'package:market_app/app/data/models/shop_model.dart';
 import 'package:market_app/app/modules/Shop/controllers/shop_controller.dart';
 
 class EditShopView extends StatelessWidget {
-  const EditShopView({Key? key, required this.shopModel}) : super(key: key);
+  const EditShopView({super.key, required this.shopModel});
   final ShopModel shopModel;
 
   @override
@@ -388,7 +388,7 @@ class EditShopView extends StatelessWidget {
                         width: Get.width * 0.333,
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          border: Border.all(color: controller.rentType.value == "Monthly" ? Colors.red : Colors.black26.withOpacity(0.05)),
+                          border: Border.all(color: controller.rentType.value == "Monthly" ? Colors.red : Colors.black26.withValues(alpha: 0.05)),
                           borderRadius: BorderRadius.circular(5),
                         ),
                         child: Row(
@@ -410,7 +410,7 @@ class EditShopView extends StatelessWidget {
                         // width: 118.w,
                         width: Get.width * 0.333,
                         decoration: BoxDecoration(
-                          border: Border.all(color: controller.rentType.value == "Yearly" ? Colors.red : Colors.black26.withOpacity(0.05)),
+                          border: Border.all(color: controller.rentType.value == "Yearly" ? Colors.red : Colors.black26.withValues(alpha: 0.05)),
                           borderRadius: BorderRadius.circular(5),
                         ),
                         child: Row(
@@ -440,34 +440,28 @@ class EditShopView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     const Text('Is Active', style: TextStyle(fontFamily: 'muli', fontSize: 18, fontWeight: FontWeight.bold)),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        Row(
-                          children: [
-                            Radio(
-                              value: "Yes",
-                              groupValue: controller.isActive.value,
-                              onChanged: (value) {
-                                controller.isActive.value = value.toString();
-                              },
-                            ),
-                            Text('Yes')
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            Radio(
-                              value: "No",
-                              groupValue: controller.isActive.value,
-                              onChanged: (value) {
-                                controller.isActive.value = value.toString();
-                              },
-                            ),
-                            Text('No')
-                          ],
-                        )
-                      ],
+                    RadioGroup<String>(
+                      groupValue: controller.isActive.value,
+                      onChanged: (value) {
+                        if (value != null) controller.isActive.value = value;
+                      },
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Row(
+                            children: [
+                              Radio<String>(value: "Yes"),
+                              Text('Yes')
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Radio<String>(value: "No"),
+                              Text('No')
+                            ],
+                          )
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -475,34 +469,28 @@ class EditShopView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     const Text('Is Allotment', style: TextStyle(fontFamily: 'muli', fontSize: 18, fontWeight: FontWeight.bold)),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        Row(
-                          children: [
-                            Radio(
-                              value: "Yes",
-                              groupValue: controller.isAllotment.value,
-                              onChanged: (value) {
-                                controller.isAllotment.value = value.toString();
-                              },
-                            ),
-                            Text('Yes')
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            Radio(
-                              value: "No",
-                              groupValue: controller.isAllotment.value,
-                              onChanged: (value) {
-                                controller.isAllotment.value = value.toString();
-                              },
-                            ),
-                            Text('No')
-                          ],
-                        )
-                      ],
+                    RadioGroup<String>(
+                      groupValue: controller.isAllotment.value,
+                      onChanged: (value) {
+                        if (value != null) controller.isAllotment.value = value;
+                      },
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Row(
+                            children: [
+                              Radio<String>(value: "Yes"),
+                              Text('Yes')
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Radio<String>(value: "No"),
+                              Text('No')
+                            ],
+                          )
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -523,7 +511,7 @@ class EditShopView extends StatelessWidget {
                 decoration: InputDecoration(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
                   border: const OutlineInputBorder(borderSide: BorderSide.none),
-                  hintText: '${shopModel.remark ?? "Enter shop Remark"}',
+                  hintText: shopModel.remark ?? "Enter shop Remark",
                   hintStyle: TextStyle(fontFamily: 'HindSiliguri', color: Colors.grey.shade400, fontSize: 16),
                 ),
               ),

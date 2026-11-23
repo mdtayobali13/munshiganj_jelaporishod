@@ -6,7 +6,7 @@ import 'package:market_app/app/modules/customer_home/controllers/customer_home_c
 import '../../../../main.dart';
 
 class PayNowRents extends StatefulWidget {
-  const PayNowRents({Key? key}) : super(key: key);
+  const PayNowRents({super.key});
 
   @override
   State<PayNowRents> createState() => _PayNowRentsState();
@@ -42,7 +42,7 @@ class _PayNowRentsState extends State<PayNowRents> {
                   color: const Color(0xffF5E4C6),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xffD4D5D6).withOpacity(0.7),
+                      color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                       spreadRadius: 0,
                       blurStyle: BlurStyle.outer,
                       blurRadius: 20,
@@ -457,7 +457,7 @@ class _PayNowRentsState extends State<PayNowRents> {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -493,7 +493,7 @@ class _PayNowRentsState extends State<PayNowRents> {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -529,7 +529,7 @@ class _PayNowRentsState extends State<PayNowRents> {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -561,7 +561,7 @@ class _PayNowRentsState extends State<PayNowRents> {
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
-                                color: Color(0xffD4D5D6).withOpacity(0.7),
+                                color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -602,7 +602,7 @@ class _PayNowRentsState extends State<PayNowRents> {
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
-                                color: Color(0xffD4D5D6).withOpacity(0.7),
+                                color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -651,7 +651,7 @@ class _PayNowRentsState extends State<PayNowRents> {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -685,7 +685,7 @@ class _PayNowRentsState extends State<PayNowRents> {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -719,7 +719,7 @@ class _PayNowRentsState extends State<PayNowRents> {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -748,7 +748,7 @@ class _PayNowRentsState extends State<PayNowRents> {
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
-                                color: Color(0xffD4D5D6).withOpacity(0.7),
+                                color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -796,7 +796,7 @@ class _PayNowRentsState extends State<PayNowRents> {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -828,7 +828,7 @@ class _PayNowRentsState extends State<PayNowRents> {
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
-                                color: Color(0xffD4D5D6).withOpacity(0.7),
+                                color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,

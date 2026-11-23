@@ -5,7 +5,7 @@ import '../../../data/models/info_model.dart';
 
 class MarketContactCard extends StatelessWidget {
   final MarketContactDetail contact;
-  const MarketContactCard({Key? key, required this.contact}) : super(key: key);
+  const MarketContactCard({super.key, required this.contact});
 
   Future<void> _makePhoneCall(String phoneNumber) async {
     final Uri launchUri = Uri(scheme: 'tel', path: phoneNumber);
@@ -37,7 +37,7 @@ class MarketContactCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 26,
-                  backgroundColor: Theme.of(context).primaryColor.withOpacity(0.12),
+                  backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.12),
                   child: Text(
                     (contact.name != null && contact.name!.isNotEmpty) ? contact.name![0] : '?',
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),
@@ -57,7 +57,7 @@ class MarketContactCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                            color: Theme.of(context).primaryColor.withOpacity(0.08),
+                            color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -147,8 +147,7 @@ class _InfoTile extends StatelessWidget {
   final Color iconColor;
   final VoidCallback? onTap;
 
-  const _InfoTile({Key? key, required this.icon, required this.text, required this.iconColor, this.onTap})
-    : super(key: key);
+  const _InfoTile({required this.icon, required this.text, required this.iconColor, this.onTap});
 
   @override
   Widget build(BuildContext context) {

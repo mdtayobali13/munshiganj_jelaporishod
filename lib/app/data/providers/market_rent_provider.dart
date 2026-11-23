@@ -2,14 +2,12 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:http/http.dart' as http;
-import 'package:market_app/app/data/models/handover_model.dart';
 import 'package:market_app/app/data/models/market_setting_model.dart';
 import 'package:market_app/app/data/models/monthly_shop_rent_model.dart';
 
 import '../../../main.dart';
 import '../api_confiq.dart';
 import '../models/handover_info_model.dart';
-import '../models/setting_model.dart';
 
 class MarketRentProvider {
   final client = http.Client();

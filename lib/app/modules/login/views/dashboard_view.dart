@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:market_app/app/modules/login/controllers/login_controller.dart';
-import 'package:market_app/app/modules/login/views/login_view.dart';
 import '../../../global_widget/custom_point.dart';
 import '../../admin_home/views/admin_home_view.dart';
 
 class OurDashBoard extends StatefulWidget {
-  const OurDashBoard({Key? key}) : super(key: key);
+  const OurDashBoard({super.key});
 
   @override
   State<OurDashBoard> createState() => _OurDashBoardState();

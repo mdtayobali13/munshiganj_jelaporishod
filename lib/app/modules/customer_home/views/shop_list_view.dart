@@ -10,7 +10,7 @@ import '../../../global_widget/dotWidget.dart';
 import 'monthly_rents.dart';
 
 class MyShopListView extends StatefulWidget {
-  const MyShopListView({Key? key}) : super(key: key);
+  const MyShopListView({super.key});
 
   @override
   State<MyShopListView> createState() => _MyShopListViewState();

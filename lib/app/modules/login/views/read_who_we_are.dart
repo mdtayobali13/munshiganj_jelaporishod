@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:market_app/app/modules/login/controllers/login_controller.dart';
-import 'package:market_app/app/theme/app_colors.dart';
 
 class WhoWeAre extends StatefulWidget {
-  const WhoWeAre({Key? key}) : super(key: key);
+  const WhoWeAre({super.key});
 
   @override
   State<WhoWeAre> createState() => _WhoWeAreState();

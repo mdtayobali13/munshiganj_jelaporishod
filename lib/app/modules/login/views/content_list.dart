@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ContentList extends StatelessWidget {
-  const ContentList({Key? key}) : super(key: key);
+  const ContentList({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +46,7 @@ class ContentList extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                         boxShadow: [
                           BoxShadow(
-                            color: Color(0xffD4D5D6).withOpacity(0.7),
+                            color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                             spreadRadius: 0,
                             blurStyle: BlurStyle.outer,
                             blurRadius: 20,
@@ -100,7 +100,7 @@ class ContentList extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xffD4D5D6).withOpacity(0.7),
+                            color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                             spreadRadius: 0,
                             blurStyle: BlurStyle.outer,
                             blurRadius: 20,

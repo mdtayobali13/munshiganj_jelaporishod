@@ -8,7 +8,7 @@ import '../../../data/models/shop_model.dart';
 import '../controllers/market_payment_controller.dart';
 
 class MarketAdvancePaymentView extends StatelessWidget {
-  const MarketAdvancePaymentView({Key? key}) : super(key: key);
+  const MarketAdvancePaymentView({super.key});
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(MarketPaymentController());
@@ -47,7 +47,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                             color: const Color(0xffF5E4C6),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -305,13 +305,15 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
                                       border: Border.all(color: Colors.black), borderRadius: BorderRadius.circular(5)),
-                                  child: RadioListTile(
-                                    value: data,
+                                  child: RadioGroup(
+                                    groupValue: controller.years.value,
                                     onChanged: (value) {
                                       controller.years(data);
                                     },
-                                    title: Text(data.toString()),
-                                    groupValue: controller.years.value,
+                                    child: RadioListTile(
+                                      value: data,
+                                      title: Text(data.toString()),
+                                    ),
                                   ),
                                 ),
                               );
@@ -499,7 +501,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF404144)),
                                   children: <TextSpan>[
                                     TextSpan(
-                                      text: " ${controller.changeVat ?? ""}",
+                                      text: " ${controller.changeVat}",
                                       style: const TextStyle(
                                           fontFamily: 'Muli',
                                           fontSize: 14,
@@ -519,7 +521,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF404144)),
                                   children: <TextSpan>[
                                     TextSpan(
-                                      text: " ${controller.changeTax ?? ""}",
+                                      text: " ${controller.changeTax}",
                                       style: const TextStyle(
                                           fontFamily: 'Muli',
                                           fontSize: 14,
@@ -652,7 +654,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -723,7 +725,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -777,7 +779,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -831,7 +833,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -885,7 +887,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -957,7 +959,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -1011,7 +1013,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -1065,7 +1067,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -1137,7 +1139,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -1203,7 +1205,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -1254,7 +1256,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -1305,7 +1307,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -1356,7 +1358,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -1445,7 +1447,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                                       // border:Border.all(color: Colors.black38)
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                           spreadRadius: 0,
                                           blurStyle: BlurStyle.outer,
                                           blurRadius: 20,
@@ -1503,7 +1505,7 @@ class MarketAdvancePaymentView extends StatelessWidget {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,

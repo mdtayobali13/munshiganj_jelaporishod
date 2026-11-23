@@ -5,11 +5,11 @@ class RoundedButtonWidget extends StatelessWidget {
   final double width;
   final double height;
   final VoidCallback onPressed;
-  Color bgColors;
-  Color border;
-  Color txtColor;
+  final Color bgColors;
+  final Color border;
+  final Color txtColor;
 
-  RoundedButtonWidget({
+  const RoundedButtonWidget({
     super.key,
     required this.buttonText,
     required this.width,
@@ -46,21 +46,21 @@ class RoundedButtonWidget extends StatelessWidget {
       ),
       child: ElevatedButton(
         style: ButtonStyle(
-          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(6.0),
             ),
           ),
           // minimumSize: MaterialStateProperty.all(Size(width, MediaQuery.of(context).size.height* 0.05296)),
-          minimumSize: MaterialStateProperty.all(Size(width, height)),
-          backgroundColor: MaterialStateProperty.all(Colors.transparent),
-          shadowColor: MaterialStateProperty.all(Colors.transparent),
+          minimumSize: WidgetStateProperty.all(Size(width, height)),
+          backgroundColor: WidgetStateProperty.all(Colors.transparent),
+          shadowColor: WidgetStateProperty.all(Colors.transparent),
         ),
         onPressed: onPressed,
         child: Text(
           buttonText,
           style: TextStyle(
-              fontSize: 18 * MediaQuery.of(context).textScaleFactor,
+              fontSize: MediaQuery.textScalerOf(context).scale(18),
               // fontWeight: FontWeight.w700,
               color: txtColor,
               fontFamily: 'HindSiliguri'),

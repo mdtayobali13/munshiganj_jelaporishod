@@ -12,7 +12,7 @@ import '../controllers/shop_handover_controller.dart';
 import 'warish_transfer_view.dart';
 
 class ShopHandoverView extends GetView<ShopHandoverController> {
-  const ShopHandoverView({Key? key}) : super(key: key);
+  const ShopHandoverView({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -414,6 +414,7 @@ class ShopHandoverView extends GetView<ShopHandoverController> {
                                               EasyLoading.dismiss();
                                               print(path);
                                               if (path != " ") {
+                                                if (!context.mounted) return;
                                                 showDialog(
                                                     context: context,
                                                     builder: (context) {

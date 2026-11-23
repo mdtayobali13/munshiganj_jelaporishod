@@ -6,7 +6,7 @@ import 'package:market_app/app/modules/shop_handover/controllers/shop_handover_c
 import '../../../data/models/handover_model.dart';
 
 class PaymentRent extends StatelessWidget {
-  const PaymentRent({Key? key,required this.handoverModel}) : super(key: key);
+  const PaymentRent({super.key,required this.handoverModel});
   final HandoverModel handoverModel;
 
   @override
@@ -29,7 +29,7 @@ class PaymentRent extends StatelessWidget {
                   color: Color(0xffF5E4C6),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xffD4D5D6).withOpacity(0.7),
+                      color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                       spreadRadius: 0,
                       blurStyle: BlurStyle.outer,
                       blurRadius: 20,
@@ -404,7 +404,7 @@ class PaymentRent extends StatelessWidget {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -439,7 +439,7 @@ class PaymentRent extends StatelessWidget {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -474,7 +474,7 @@ class PaymentRent extends StatelessWidget {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -506,7 +506,7 @@ class PaymentRent extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
-                                color: Color(0xffD4D5D6).withOpacity(0.7),
+                                color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -545,7 +545,7 @@ class PaymentRent extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
-                                color: Color(0xffD4D5D6).withOpacity(0.7),
+                                color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -593,7 +593,7 @@ class PaymentRent extends StatelessWidget {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -628,7 +628,7 @@ class PaymentRent extends StatelessWidget {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -663,7 +663,7 @@ class PaymentRent extends StatelessWidget {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -695,7 +695,7 @@ class PaymentRent extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
-                                color: Color(0xffD4D5D6).withOpacity(0.7),
+                                color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -741,7 +741,7 @@ class PaymentRent extends StatelessWidget {
                             // border:Border.all(color: Colors.black38)
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -773,7 +773,7 @@ class PaymentRent extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
-                                color: Color(0xffD4D5D6).withOpacity(0.7),
+                                color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,

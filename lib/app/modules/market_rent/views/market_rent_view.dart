@@ -7,7 +7,7 @@ import '../../../global_widget/dotWidget.dart';
 import '../controllers/market_rent_controller.dart';
 
 class MarketRentView extends GetView<MarketRentController> {
-  const MarketRentView({Key? key}) : super(key: key);
+  const MarketRentView({super.key});
   @override
   Widget build(BuildContext context) {
     // final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -722,8 +722,8 @@ class MarketRentView extends GetView<MarketRentController> {
 
 class CreateCatDropdownList extends StatelessWidget {
   const CreateCatDropdownList({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -7,7 +7,7 @@ import '../../../global_widget/custom_textFeild.dart';
 import '../controllers/market_setting_controller.dart';
 
 class MarketSettingView extends GetView<MarketSettingController> {
-  const MarketSettingView({Key? key}) : super(key: key);
+  const MarketSettingView({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1203,34 +1203,28 @@ class MarketSettingView extends GetView<MarketSettingController> {
                       children: [
                         const Text('Is Active',
                             style: TextStyle(fontFamily: 'muli', fontSize: 18, fontWeight: FontWeight.bold)),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Row(
-                              children: [
-                                Radio(
-                                  value: "Yes",
-                                  groupValue: controller.isActive.value,
-                                  onChanged: (value) {
-                                    controller.isActive.value = value.toString();
-                                  },
-                                ),
-                                Text('Yes')
-                              ],
-                            ),
-                            Row(
-                              children: [
-                                Radio(
-                                  value: "No",
-                                  groupValue: controller.isActive.value,
-                                  onChanged: (value) {
-                                    controller.isActive.value = value.toString();
-                                  },
-                                ),
-                                Text('No')
-                              ],
-                            )
-                          ],
+                        RadioGroup<String>(
+                          groupValue: controller.isActive.value,
+                          onChanged: (value) {
+                            if (value != null) controller.isActive.value = value;
+                          },
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              Row(
+                                children: [
+                                  Radio<String>(value: "Yes"),
+                                  Text('Yes')
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  Radio<String>(value: "No"),
+                                  Text('No')
+                                ],
+                              )
+                            ],
+                          ),
                         ),
                       ],
                     ),

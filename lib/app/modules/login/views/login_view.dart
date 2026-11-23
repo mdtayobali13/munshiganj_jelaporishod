@@ -60,7 +60,7 @@ class _LoginViewState extends State<LoginView> {
                             border: Border.all(
                                 color: controller.userType.value == "customer"
                                     ? Colors.red
-                                    : Colors.black26.withOpacity(0.05)),
+                                    : Colors.black26.withValues(alpha: 0.05)),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Row(
@@ -87,7 +87,7 @@ class _LoginViewState extends State<LoginView> {
                             border: Border.all(
                                 color: controller.userType.value == "admin"
                                     ? Colors.red
-                                    : Colors.black26.withOpacity(0.05)),
+                                    : Colors.black26.withValues(alpha: 0.05)),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Row(
@@ -121,7 +121,7 @@ class _LoginViewState extends State<LoginView> {
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                           spreadRadius: 0,
                           blurStyle: BlurStyle.outer,
                           blurRadius: 20,
@@ -155,7 +155,7 @@ class _LoginViewState extends State<LoginView> {
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                           spreadRadius: 0,
                           blurStyle: BlurStyle.outer,
                           blurRadius: 20,

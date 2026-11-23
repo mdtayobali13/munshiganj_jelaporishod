@@ -12,8 +12,8 @@ import '../../../data/models/handover_info_model.dart';
 
 class WarishTransferFrom extends StatelessWidget {
   const WarishTransferFrom({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -319,7 +319,7 @@ class WarishTransferFrom extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text("${controller.transfer_date.value}",
+                                Text(controller.transfer_date.value,
                                     style:
                                         const TextStyle(fontFamily: 'HindSiliguri', color: Colors.black, fontSize: 16)),
                                 Icon(Icons.keyboard_arrow_down_rounded, color: Colors.grey.shade400),
@@ -353,7 +353,7 @@ class WarishTransferFrom extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text("${controller.date_of_death.value}",
+                                Text(controller.date_of_death.value,
                                     style:
                                         const TextStyle(fontFamily: 'HindSiliguri', color: Colors.black, fontSize: 16)),
                                 Icon(Icons.keyboard_arrow_down_rounded, color: Colors.grey.shade400),
@@ -403,7 +403,7 @@ class WarishTransferFrom extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -484,7 +484,7 @@ class WarishTransferFrom extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,

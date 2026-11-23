@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/foundation.dart';
@@ -13,7 +12,6 @@ import 'package:market_app/app/data/models/my_shop_models.dart';
 import 'package:market_app/app/data/models/shop_details_model.dart';
 import 'package:market_app/app/data/providers/customer_provider.dart';
 import 'package:market_app/app/data/providers/market_setting_provider.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 import '../../../../main.dart';
 import '../../../data/models/advance_payment_data.dart';
 import '../../../data/models/handover_info_model.dart';
@@ -23,7 +21,6 @@ import '../../../data/providers/user_provider.dart';
 import '../../../routes/app_pages.dart';
 
 class CustomerHomeController extends GetxController {
-  //TODO: Implement HomeController
   late CustomerProvider customerProvider;
   //late final WebViewController webViewController;
   final receiveNoController = TextEditingController();
@@ -310,7 +307,7 @@ class CustomerHomeController extends GetxController {
     dueRentCheckList.clear();
     paidRentList.clear();
     pendingRentList.clear();
-    for (var rent in shopDetails.rents!) {
+    for (var rent in shopDetails.rents) {
       if (rent.status == "DUE") {
         duTotalCost.value += rent.amount! + rent.fineAmount!;
         dueRentList.add(rent);
@@ -437,7 +434,7 @@ class CustomerHomeController extends GetxController {
       "shop_id": "${shopDetails.shop?.id}",
       "monthly_shop_rent_ids": dueSelectRentList,
       //  "data": "${pref.getString('user_token')}",
-      "payment_option": "${paymentType.value}",
+      "payment_option": paymentType.value,
       //"payment_option": "Nagad",
       "pay_order_no": "",
       "bank_name": "",
@@ -446,8 +443,8 @@ class CustomerHomeController extends GetxController {
       "transaction_number": "",
       "transaction_id": "",
       "reference": "",
-      "receipt_no": "${receiveNoController.text}",
-      "date": "${paymentDate.value}",
+      "receipt_no": receiveNoController.text,
+      "date": paymentDate.value,
       // "total_fine_amount": "${totalItCharge.value + duTotalCost.value + duTotalFine.value}",
       "total_fine_amount":
           "${nagaChargeTotal.value + totalItCharge.value + totalDueAmount.value + totalVatCharge.value}",
@@ -510,7 +507,6 @@ class CustomerHomeController extends GetxController {
       "reference": referenceNoController.text,
       "receipt_no": receiveNoController.text,
       "date": paymentDate.value,
-      "year": years.value,
       "total": totalAmount.value,
       "nagad_fee": paymentType.value == "NAGAD" ? totalAmount.value * 0.01 : 0.0,
     };

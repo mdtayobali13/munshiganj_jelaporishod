@@ -68,6 +68,12 @@ android {
             shrinkResources false
         }
     }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
 }
 
 kotlin {

@@ -12,7 +12,7 @@ import '../../../global_widget/dotWidget.dart';
 import '../controllers/shop_controller.dart';
 
 class ShopView extends GetView<ShopController> {
-  const ShopView({Key? key}) : super(key: key);
+  const ShopView({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(

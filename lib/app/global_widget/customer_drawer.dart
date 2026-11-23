@@ -10,7 +10,7 @@ import '../modules/login/views/contract_us.dart';
 import '../routes/app_pages.dart';
 
 class CustomerDrawer extends StatelessWidget {
-  const CustomerDrawer({Key? key}) : super(key: key);
+  const CustomerDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -188,7 +188,7 @@ class CustomerDrawer extends StatelessWidget {
 }
 
 class _DrawerFooterWidget extends StatelessWidget {
-  const _DrawerFooterWidget({Key? key}) : super(key: key);
+  const _DrawerFooterWidget();
 
   @override
   Widget build(BuildContext context) {

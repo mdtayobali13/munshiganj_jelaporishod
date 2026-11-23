@@ -50,7 +50,7 @@ class CustomPoint extends StatelessWidget {
                 borderRadius: BorderRadius.circular(15),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -115,7 +115,7 @@ class CustomPoint extends StatelessWidget {
                   borderRadius: const BorderRadius.only(topLeft: Radius.circular(15), bottomLeft: Radius.circular(15)),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xffD4D5D6).withOpacity(0.7),
+                      color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                       spreadRadius: 0,
                       blurStyle: BlurStyle.outer,
                       blurRadius: 20,

@@ -6,7 +6,7 @@ import 'package:market_app/app/modules/customer_home/controllers/customer_home_c
 import '../../../data/helpers.dart';
 
 class HandoverShopView extends StatefulWidget {
-  const HandoverShopView({Key? key, required this.shopModelId}) : super(key: key);
+  const HandoverShopView({super.key, required this.shopModelId});
   final int shopModelId;
 
   @override
@@ -72,7 +72,7 @@ class _HandoverShopViewState extends State<HandoverShopView> {
                                 border: Border.all(
                                   color: controller.transferType.value == 1
                                       ? Colors.red
-                                      : Colors.black26.withOpacity(0.05),
+                                      : Colors.black26.withValues(alpha: 0.05),
                                 ),
                                 borderRadius: BorderRadius.circular(6),
                               ),
@@ -105,7 +105,7 @@ class _HandoverShopViewState extends State<HandoverShopView> {
                                 border: Border.all(
                                   color: controller.transferType.value == 2
                                       ? Colors.red
-                                      : Colors.black26.withOpacity(0.05),
+                                      : Colors.black26.withValues(alpha: 0.05),
                                 ),
                                 borderRadius: BorderRadius.circular(10),
                               ),
@@ -240,7 +240,7 @@ class _HandoverShopViewState extends State<HandoverShopView> {
 }
 
 class CreateCatDropdownList extends StatelessWidget {
-  const CreateCatDropdownList({Key? key, required this.catCon}) : super(key: key);
+  const CreateCatDropdownList({super.key, required this.catCon});
   final CustomerHomeController catCon;
 
   @override

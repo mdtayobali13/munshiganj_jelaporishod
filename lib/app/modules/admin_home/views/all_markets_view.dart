@@ -11,8 +11,8 @@ import 'markets_edit.dart';
 
 class MarketsView extends StatelessWidget {
   const MarketsView({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import '../../../data/helpers.dart';
 
 class AdminList extends StatelessWidget {
-  const AdminList({Key? key}) : super(key: key);
+  const AdminList({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +46,7 @@ class AdminList extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xffD4D5D6).withOpacity(0.7),
+                          color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                           spreadRadius: 0,
                           blurStyle: BlurStyle.outer,
                           blurRadius: 20,
@@ -118,7 +118,7 @@ class AdminList extends StatelessWidget {
                                   ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                     spreadRadius: 0,
                                     blurStyle: BlurStyle.outer,
                                     blurRadius: 20,
@@ -155,7 +155,7 @@ class AdminList extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(5),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                     spreadRadius: 0,
                                     blurStyle: BlurStyle.outer,
                                     blurRadius: 20,

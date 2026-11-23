@@ -5,7 +5,7 @@ import '../../../data/helpers.dart';
 import '../controllers/market_setting_controller.dart';
 
 class SettingView extends GetView {
-  const SettingView({Key? key}) : super(key: key);
+  const SettingView({super.key});
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(MarketSettingController());
@@ -77,7 +77,7 @@ class SettingView extends GetView {
                         decoration: InputDecoration(
                           contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
                           border: const OutlineInputBorder(borderSide: BorderSide.none),
-                          hintText: "${controller.setting.slogan ?? ""}",
+                          hintText: controller.setting.slogan ?? "",
                           hintStyle: TextStyle(fontFamily: 'HindSiliguri', color: Colors.grey.shade400, fontSize: 16),
                         ),
                       ),

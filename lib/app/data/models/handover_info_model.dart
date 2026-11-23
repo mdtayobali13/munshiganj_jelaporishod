@@ -1,4 +1,3 @@
-import 'package:market_app/app/data/models/shop_details_model.dart';
 import 'my_shop_models.dart';
 import 'market_setting_model.dart';
 List<User>userallList(dynamic s)=>List.from((s as List<dynamic>).map((e) => User.fromJson(e)));

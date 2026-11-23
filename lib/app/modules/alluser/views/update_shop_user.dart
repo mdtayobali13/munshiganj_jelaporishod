@@ -7,7 +7,7 @@ import 'package:market_app/app/modules/alluser/controllers/alluser_controller.da
 import '../../../data/helpers.dart';
 
 class UpdateShopUser extends StatelessWidget {
-  const UpdateShopUser({Key? key, required this.userProfile}) : super(key: key);
+  const UpdateShopUser({super.key, required this.userProfile});
   final UserProfile userProfile;
 
   @override
@@ -53,7 +53,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -94,7 +94,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -134,7 +134,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -173,7 +173,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -208,7 +208,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -243,7 +243,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -300,7 +300,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -335,7 +335,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -370,7 +370,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -405,7 +405,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -440,7 +440,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -475,7 +475,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -511,7 +511,7 @@ class UpdateShopUser extends StatelessWidget {
                     width: Get.width * 0.333,
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      border: Border.all(color: controller.userGender.value == "Male" ? Colors.red : Colors.black26.withOpacity(0.05)),
+                      border: Border.all(color: controller.userGender.value == "Male" ? Colors.red : Colors.black26.withValues(alpha: 0.05)),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -533,7 +533,7 @@ class UpdateShopUser extends StatelessWidget {
                     // width: 118.w,
                     width: Get.width * 0.333,
                     decoration: BoxDecoration(
-                      border: Border.all(color: controller.userGender.value == "Female" ? Colors.red : Colors.black26.withOpacity(0.05)),
+                      border: Border.all(color: controller.userGender.value == "Female" ? Colors.red : Colors.black26.withValues(alpha: 0.05)),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -567,7 +567,7 @@ class UpdateShopUser extends StatelessWidget {
                     width: Get.width * 0.333,
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      border: Border.all(color: controller.isActive.value == "Yes" ? Colors.red : Colors.black26.withOpacity(0.05)),
+                      border: Border.all(color: controller.isActive.value == "Yes" ? Colors.red : Colors.black26.withValues(alpha: 0.05)),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -589,7 +589,7 @@ class UpdateShopUser extends StatelessWidget {
                     // width: 118.w,
                     width: Get.width * 0.333,
                     decoration: BoxDecoration(
-                      border: Border.all(color: controller.isActive.value == "No" ? Colors.red : Colors.black26.withOpacity(0.05)),
+                      border: Border.all(color: controller.isActive.value == "No" ? Colors.red : Colors.black26.withValues(alpha: 0.05)),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -622,7 +622,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -704,7 +704,7 @@ class UpdateShopUser extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,

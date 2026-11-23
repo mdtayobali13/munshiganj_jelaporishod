@@ -11,7 +11,6 @@ import 'package:market_app/main.dart';
 import 'package:in_app_update/in_app_update.dart';
 
 class AdminHomeController extends GetxController {
-  //TODO: Implement AdminHomeController
 //for add markets
 
   final marketsNameController = TextEditingController();
@@ -271,7 +270,6 @@ class AdminHomeController extends GetxController {
             child: YearPicker(
               firstDate: DateTime(DateTime.now().year - 23, 1),
               lastDate: DateTime(DateTime.now().year),
-              initialDate: DateTime.now(),
               selectedDate: DateTime.now(),
               onChanged: (DateTime dateTime) {
                 founderYear.value = dateTime.year.toString();

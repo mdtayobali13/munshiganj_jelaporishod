@@ -37,7 +37,7 @@ class Setting {
   num? fineRate;
   int? bkashActive;
   num? bkashRate;
-  dynamic? bkashNo;
+  dynamic bkashNo;
   int? nagadActive;
   num? nagadRate;
   String? nagadNo;

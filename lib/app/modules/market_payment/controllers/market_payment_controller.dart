@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:market_app/app/data/providers/common_provider.dart';
 import '../../../data/models/advance_payment_data.dart';
 import '../../../data/models/handover_info_model.dart';
 import '../../../data/models/market_setting_model.dart';
@@ -216,7 +215,7 @@ class MarketPaymentController extends GetxController {
       "shop": shopId.value,
       "payment_option": paymentType.value,
       "pay_order_no": bankPayOrderNoController.text,
-      "monthly_shop_rent_ids": ids ?? [],
+      "monthly_shop_rent_ids": ids,
       "bank_name": bankNameController.text,
       "branch_name": branchNameController.text,
       "account_no": bankDraftNoController.text,

@@ -11,7 +11,7 @@ import '../../../data/helpers.dart';
 import '../../../theme/app_colors.dart';
 
 class ProfileUpdate extends StatelessWidget {
-  const ProfileUpdate({Key? key, required this.userController}) : super(key: key);
+  const ProfileUpdate({super.key, required this.userController});
  final UserController userController;
   @override
   Widget build(BuildContext context) {
@@ -45,7 +45,7 @@ class ProfileUpdate extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -96,7 +96,7 @@ class ProfileUpdate extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -133,7 +133,7 @@ class ProfileUpdate extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -170,7 +170,7 @@ class ProfileUpdate extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -206,7 +206,7 @@ class ProfileUpdate extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -237,7 +237,7 @@ class ProfileUpdate extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -268,7 +268,7 @@ class ProfileUpdate extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -299,7 +299,7 @@ class ProfileUpdate extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -330,7 +330,7 @@ class ProfileUpdate extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -373,7 +373,7 @@ class ProfileUpdate extends StatelessWidget {
                       border: Border.all(
                           color: userController.userGender.value == "Male"
                               ? Colors.red
-                              : Colors.black26.withOpacity(0.05)),
+                              : Colors.black26.withValues(alpha: 0.05)),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -399,7 +399,7 @@ class ProfileUpdate extends StatelessWidget {
                       border: Border.all(
                           color: userController.userGender.value == "Female"
                               ? Colors.red
-                              : Colors.black26.withOpacity(0.05)),
+                              : Colors.black26.withValues(alpha: 0.05)),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -428,7 +428,7 @@ class ProfileUpdate extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -586,7 +586,7 @@ class ProfileUpdate extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Color(0xffD4D5D6).withOpacity(0.7),
+                    color: Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,
@@ -726,7 +726,7 @@ class ProfileUpdate extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xffD4D5D6).withOpacity(0.7),
+                    color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                     spreadRadius: 0,
                     blurStyle: BlurStyle.outer,
                     blurRadius: 20,

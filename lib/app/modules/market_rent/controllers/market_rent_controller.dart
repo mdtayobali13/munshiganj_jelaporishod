@@ -1,17 +1,14 @@
-import 'dart:ffi';
+
 
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:market_app/app/data/models/monthly_shop_rent_model.dart';
 
 import '../../../data/models/handover_info_model.dart';
-import '../../../data/providers/admin_provider.dart';
 import '../../../data/providers/market_rent_provider.dart';
 
 class MarketRentController extends GetxController {
-  //TODO: Implement MarketRentController
   RxBool isLoading = true.obs;
   RxBool isByUserLoading = false.obs;
   RxBool isRefresh = false.obs;
@@ -24,7 +21,7 @@ class MarketRentController extends GetxController {
   final _allUserList = <User>[].obs;
   List<User> get allUserList => _allUserList;
 
-  Rx<List<MonthlyShopRentModel>> _searchShopRent = Rx<List<MonthlyShopRentModel>>([]);
+  final Rx<List<MonthlyShopRentModel>> _searchShopRent = Rx<List<MonthlyShopRentModel>>([]);
   List<MonthlyShopRentModel> get searchShopRent => _searchShopRent.value;
 
   Rx<List<DropdownItem<String>>> catUserItem = Rx<List<DropdownItem<String>>>([]);
@@ -52,10 +49,6 @@ class MarketRentController extends GetxController {
     scrollController.addListener(_scrollListener);
   }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
 
   @override
   void onClose() {
@@ -63,7 +56,7 @@ class MarketRentController extends GetxController {
     scrollController.dispose();
   }
 
-  _scrollListener() async {
+  Future<void> _scrollListener() async {
     if (scrollController.offset >= scrollController.position.maxScrollExtent && !scrollController.position.outOfRange && !isByUserLoading.value) {
       var message = "reach the bottom";
       print(message);
@@ -71,7 +64,7 @@ class MarketRentController extends GetxController {
     }
     if (scrollController.offset <= scrollController.position.minScrollExtent && !scrollController.position.outOfRange) {
       var message = "reach the top";
-      print('$message');
+      print(message);
     }
     // print(scrollController.keepScrollOffset);
     // print(scrollController.offset);

@@ -11,7 +11,7 @@ import 'handover_shop_view.dart';
 import 'monthly_rents.dart';
 
 class CustomerHomeView extends GetView<CustomerHomeController> {
-  const CustomerHomeView({Key? key}) : super(key: key);
+  const CustomerHomeView({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -64,7 +64,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                             color: const Color(0xffF5E4C6),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xffD4D5D6).withOpacity(0.7),
+                                color: const Color(0xffD4D5D6).withValues(alpha: 0.7),
                                 spreadRadius: 0,
                                 blurStyle: BlurStyle.outer,
                                 blurRadius: 20,
@@ -158,7 +158,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
     );
   }
 
-  _buildMyShop(BuildContext context, CustomerHomeController controller) {
+  Widget _buildMyShop(BuildContext context, CustomerHomeController controller) {
     if (controller.isShopLoading.value) {
       return const Center(
         child: CircularProgressIndicator(),

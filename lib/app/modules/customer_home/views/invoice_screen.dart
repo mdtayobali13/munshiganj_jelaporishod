@@ -24,7 +24,6 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   late pw.Document pdf = pw.Document();
   // @override
   // void initState() {
-  //   // TODO: implement initState
   //   super.initState();
   //   getUserShopList();
   // }
@@ -192,16 +191,19 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
         final file = File(filePath);
         await file.writeAsBytes(await pdf.save());
 
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("PDF saved at $filePath")),
         );
       } else {
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text("Storage permission denied.")),
         );
       }
     } catch (e) {
       print("Error saving PDF: $e");
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Failed to save PDF.")),
       );

@@ -41,10 +41,6 @@ class AllUserController extends GetxController with MixinTest {
     printdata();
   }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
 
   @override
   void onClose() {
