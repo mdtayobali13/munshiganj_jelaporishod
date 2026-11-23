@@ -27,6 +27,9 @@
         android:label="Munshiganj Zila Parishad"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupOnly="false"
+        android:hasFragileUserData="false"
         android:usesCleartextTraffic="true">
         <activity
             android:name=".MainActivity"
@@ -35,9 +38,6 @@
             android:theme="@style/LaunchTheme"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
-            android:allowBackup="false"
-            android:fullBackupOnly="false"
-            android:hasFragileUserData="false"
             android:windowSoftInputMode="adjustResize">
             <meta-data
               android:name="io.flutter.embedding.android.NormalTheme"
