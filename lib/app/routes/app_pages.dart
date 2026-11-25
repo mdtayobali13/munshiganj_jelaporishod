@@ -13,7 +13,8 @@ import '../modules/customer_home/views/customer_home_view.dart';
 import '../modules/home_setting/bindings/home_setting_binding.dart';
 import '../modules/home_setting/views/home_setting_view.dart';
 import '../modules/login/bindings/login_binding.dart';
-import '../modules/login/views/common_view.dart';
+// import '../modules/login/views/common_view.dart'; // Uncomment if CommonView menu page is needed later
+import '../modules/login/views/login_view.dart';
 import '../modules/market_payment/bindings/market_payment_binding.dart';
 import '../modules/market_payment/views/market_payment_view.dart';
 import '../modules/market_rent/bindings/market_rent_binding.dart';
@@ -51,7 +52,8 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.LOGIN,
-      page: () => const CommonView(),
+      // page: () => const CommonView(), // Uncomment if CommonView menu page is needed later
+      page: () => const LoginView(),
       binding: LoginBinding(),
       transition: Transition.downToUp,
       transitionDuration: const Duration(milliseconds: 350),

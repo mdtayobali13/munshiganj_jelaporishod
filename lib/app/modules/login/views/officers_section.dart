@@ -280,42 +280,53 @@ class _OfficerSliderCardState extends State<OfficerSliderCard>
       return const SizedBox.shrink();
     }
 
-    return SizedBox(
-      height: 368,
-      child: NotificationListener<ScrollStartNotification>(
-        onNotification: (notification) {
-          if (notification.dragDetails != null) {
-            _startAutoSlide();
-          }
-          return false;
-        },
-        child: PageView.builder(
-          controller: _pageController,
-          physics: widget.officers.length <= 1
-              ? const NeverScrollableScrollPhysics()
-              : const BouncingScrollPhysics(),
-          itemCount: widget.officers.length,
-          onPageChanged: (index) {
-            setState(() => _currentIndex = index);
-            _restartProgress();
-          },
-          itemBuilder: (context, index) {
-            final officer = widget.officers[index];
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-              child: _OfficerShowcaseCard(
-                officer: officer,
-                isFeatured: index == 0,
-                progressAnimation: _progressController,
-                onCall: () => _launchPhone(officer),
-                onEmail: officer.hasEmail
-                    ? () => _launchEmail(officer.email!)
-                    : null,
-              ),
-            );
-          },
-        ),
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final double cardHeight = constraints.maxHeight.isFinite
+            ? constraints.maxHeight.clamp(340.0, 438.0).toDouble()
+            : 432.0;
+
+        return SizedBox(
+          height: cardHeight,
+          child: NotificationListener<ScrollStartNotification>(
+            onNotification: (notification) {
+              if (notification.dragDetails != null) {
+                _startAutoSlide();
+              }
+              return false;
+            },
+            child: PageView.builder(
+              controller: _pageController,
+              physics: widget.officers.length <= 1
+                  ? const NeverScrollableScrollPhysics()
+                  : const BouncingScrollPhysics(),
+              itemCount: widget.officers.length,
+              onPageChanged: (index) {
+                setState(() => _currentIndex = index);
+                _restartProgress();
+              },
+              itemBuilder: (context, index) {
+                final officer = widget.officers[index];
+                return Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 22,
+                    vertical: 10,
+                  ),
+                  child: _OfficerShowcaseCard(
+                    officer: officer,
+                    isFeatured: index == 0,
+                    progressAnimation: _progressController,
+                    onCall: () => _launchPhone(officer),
+                    onEmail: officer.hasEmail
+                        ? () => _launchEmail(officer.email!)
+                        : null,
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -419,7 +430,7 @@ class _OfficerShowcaseCard extends StatelessWidget {
                         ClipPath(
                           clipper: _CurvedHeaderClipper(),
                           child: Container(
-                            height: 102,
+                            height: 92,
                             width: double.infinity,
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
@@ -490,7 +501,7 @@ class _OfficerShowcaseCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 46),
+                        const SizedBox(height: 44),
                       ],
                     ),
                     // Layered royal gold-framed portrait avatar
@@ -529,8 +540,8 @@ class _OfficerShowcaseCard extends StatelessWidget {
                         ),
                         child: _OfficerAvatar(
                           officer: officer,
-                          size: 94,
-                          fontSize: 34,
+                          size: 90,
+                          fontSize: 32,
                         ),
                       ),
                     ),
@@ -539,114 +550,118 @@ class _OfficerShowcaseCard extends StatelessWidget {
 
                 // Officer Details Body
                 Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 10, 18, 12),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          officer.name,
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontFamily: 'HindSiliguri',
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFF0B281F),
-                            height: 1.2,
+                  child: Center(
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(18, 10, 18, 16),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            officer.name,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontFamily: 'HindSiliguri',
+                              fontSize: 19.5,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF0B281F),
+                              height: 1.22,
+                            ),
                           ),
-                        ),
-                        if (officer.designation.isNotEmpty) ...[
-                          const SizedBox(height: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 5,
-                            ),
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: isFeatured
-                                    ? const [
-                                        Color(0xFFFEF3C7),
-                                        Color(0xFFFDE68A),
-                                      ]
-                                    : const [
-                                        Color(0xFFE0F2EC),
-                                        Color(0xFFD0ECE2),
-                                      ],
+                          if (officer.designation.isNotEmpty) ...[
+                            const SizedBox(height: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 5,
                               ),
-                              borderRadius: BorderRadius.circular(24),
-                              border: Border.all(
-                                color: isFeatured
-                                    ? AppColors.gold.shade400
-                                    : AppColors.sea.shade200,
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  isFeatured
-                                      ? Icons.workspace_premium_rounded
-                                      : Icons.verified_rounded,
-                                  size: 15,
-                                  color: isFeatured
-                                      ? AppColors.gold.shade800
-                                      : AppColors.sea.shade700,
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: isFeatured
+                                      ? const [
+                                          Color(0xFFFEF3C7),
+                                          Color(0xFFFDE68A),
+                                        ]
+                                      : const [
+                                          Color(0xFFE0F2EC),
+                                          Color(0xFFD0ECE2),
+                                        ],
                                 ),
-                                const SizedBox(width: 6),
-                                Flexible(
-                                  child: Text(
-                                    officer.designation,
-                                    textAlign: TextAlign.center,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontFamily: 'HindSiliguri',
-                                      fontSize: 13.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: isFeatured
-                                          ? AppColors.gold.shade900
-                                          : AppColors.sea.shade800,
+                                borderRadius: BorderRadius.circular(24),
+                                border: Border.all(
+                                  color: isFeatured
+                                      ? AppColors.gold.shade400
+                                      : AppColors.sea.shade200,
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    isFeatured
+                                        ? Icons.workspace_premium_rounded
+                                        : Icons.verified_rounded,
+                                    size: 15,
+                                    color: isFeatured
+                                        ? AppColors.gold.shade800
+                                        : AppColors.sea.shade700,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Flexible(
+                                    child: Text(
+                                      officer.designation,
+                                      textAlign: TextAlign.center,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontFamily: 'HindSiliguri',
+                                        fontSize: 13.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: isFeatured
+                                            ? AppColors.gold.shade900
+                                            : AppColors.sea.shade800,
+                                      ),
                                     ),
                                   ),
-                                ),
+                                ],
+                              ),
+                            ),
+                          ],
+                          if (officer.hasPhone || officer.hasEmail) ...[
+                            const SizedBox(height: 10),
+                            _OrnamentalDivider(isFeatured: isFeatured),
+                            const SizedBox(height: 10),
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 10,
+                              runSpacing: 8,
+                              children: [
+                                if (officer.hasPhone)
+                                  _ContactPill(
+                                    icon: Icons.call_rounded,
+                                    label: officer.phone!,
+                                    accentColor: AppColors.sea.shade700,
+                                    surfaceColor: Colors.white,
+                                    borderColor: AppColors.sea.shade200,
+                                    onTap: onCall,
+                                  ),
+                                if (officer.hasEmail)
+                                  _ContactPill(
+                                    icon: Icons.email_rounded,
+                                    label: officer.email!,
+                                    accentColor: AppColors.gold.shade800,
+                                    surfaceColor: Colors.white,
+                                    borderColor: AppColors.gold.shade200,
+                                    onTap: onEmail,
+                                  ),
                               ],
                             ),
-                          ),
+                          ],
                         ],
-                        if (officer.hasPhone || officer.hasEmail) ...[
-                          const SizedBox(height: 12),
-                          _OrnamentalDivider(isFeatured: isFeatured),
-                          const SizedBox(height: 12),
-                          Wrap(
-                            alignment: WrapAlignment.center,
-                            spacing: 10,
-                            runSpacing: 8,
-                            children: [
-                              if (officer.hasPhone)
-                                _ContactPill(
-                                  icon: Icons.call_rounded,
-                                  label: officer.phone!,
-                                  accentColor: AppColors.sea.shade700,
-                                  surfaceColor: Colors.white,
-                                  borderColor: AppColors.sea.shade200,
-                                  onTap: onCall,
-                                ),
-                              if (officer.hasEmail)
-                                _ContactPill(
-                                  icon: Icons.email_rounded,
-                                  label: officer.email!,
-                                  accentColor: AppColors.gold.shade800,
-                                  surfaceColor: Colors.white,
-                                  borderColor: AppColors.gold.shade200,
-                                  onTap: onEmail,
-                                ),
-                            ],
-                          ),
-                        ],
-                      ],
+                      ),
                     ),
                   ),
                 ),

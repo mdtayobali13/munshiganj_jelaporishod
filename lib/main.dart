@@ -25,7 +25,6 @@ void main() async {
 
   final appConfig = Get.put(AppConfigService(), permanent: true);
   unawaited(appConfig.refreshSettings());
-
   runApp(
     Obx(
       () => GetMaterialApp(

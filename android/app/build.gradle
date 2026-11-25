@@ -28,7 +28,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace "com.bd.munshiganj"
+    namespace "com.bd.mccmarket"
     compileSdk 36
     ndkVersion flutter.ndkVersion
 

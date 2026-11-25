@@ -24,7 +24,7 @@
         </intent>
     </queries>
     <application
-        android:label="Mymensingh City Corporation"
+        android:label="mccmarket"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
