@@ -1,4 +1,4 @@
-package com.bd.mccmarket
+package com.bd.gccmarket
 
 import io.flutter.embedding.android.FlutterActivity
 
