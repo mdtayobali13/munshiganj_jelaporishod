@@ -1,8 +1,8 @@
 class ApiConfig {
   ApiConfig._();
 
-  static const String baseUrl = "https://gccmarket.flitbd.com/api/";
-  static const String imageBaseUrl = "https://gccmarket.flitbd.com";
+  static const String baseUrl = "https://faridpurzpmarket.flitbd.com/api/";
+  static const String imageBaseUrl = "https://faridpurzpmarket.flitbd.com";
   static const String userLogin = '${baseUrl}user/login';
   static const String userProfile = '${baseUrl}user/my_profile';
   static const String userShop = '${baseUrl}user/myshop';

@@ -24,7 +24,7 @@
         </intent>
     </queries>
     <application
-        android:label="gccmarket"
+        android:label="Zila Parishad, Faridpur"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"

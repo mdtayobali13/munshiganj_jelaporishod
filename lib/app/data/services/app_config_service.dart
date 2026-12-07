@@ -13,7 +13,7 @@ import '../models/setting_model.dart';
 
 class AppConfigService extends GetxService {
   static const String _cacheKey = 'cached_app_setting_v1';
-  static const String defaultAppName = 'Gazipur City Corporation';
+  static const String defaultAppName = 'Zila Parishad, Faridpur';
   static const String defaultSlogan = 'গণতন্ত্র • উন্নয়ন • সমৃদ্ধি';
 
   final _storage = GetStorage();

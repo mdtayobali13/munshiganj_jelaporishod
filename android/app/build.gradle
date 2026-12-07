@@ -28,7 +28,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace "com.bd.gccmarket"
+    namespace "com.bd.flitbd"
     compileSdk 36
     ndkVersion flutter.ndkVersion
 
@@ -42,7 +42,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.bd.gccmarket"
+        applicationId "com.bd.flitbd"
         minSdk 24
         targetSdk 35
         versionCode flutterVersionCode.toInteger()
@@ -98,7 +98,7 @@ tasks.configureEach { task ->
                 copy {
                     from sourceApk
                     into flutterApkDir
-                    rename { "gccmarket.apk" }
+                    rename { "faridpurzpmarket.apk" }
                 }
             }
         }
