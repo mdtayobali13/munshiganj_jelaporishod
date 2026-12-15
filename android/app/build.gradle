@@ -28,7 +28,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace "com.bd.flitbd"
+    namespace "com.bd.munshiganj"
     compileSdk 36
     ndkVersion flutter.ndkVersion
 
@@ -42,9 +42,9 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.bd.flitbd"
+        applicationId "com.bd.munshiganj"
         minSdk 24
-        targetSdk 35
+        targetSdk 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }
@@ -98,7 +98,7 @@ tasks.configureEach { task ->
                 copy {
                     from sourceApk
                     into flutterApkDir
-                    rename { "faridpurzpmarket.apk" }
+                    rename { "munshiganjzpm.apk" }
                 }
             }
         }
