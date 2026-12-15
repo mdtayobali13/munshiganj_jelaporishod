@@ -1,4 +1,4 @@
-package com.bd.flitbd
+package com.bd.munshiganj
 
 import io.flutter.embedding.android.FlutterActivity
 
